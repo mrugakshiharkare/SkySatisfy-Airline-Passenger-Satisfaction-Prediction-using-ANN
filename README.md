@@ -16,7 +16,7 @@
 
 ## 📌 About the Project
 
-SkySatisfy is a machine learning project that uses an Artificial Neural Network (ANN) to predict airline passenger satisfaction.
+SkySatisfy is a deep learning project that uses an Artificial Neural Network (ANN) to predict airline passenger satisfaction.
 
 The project uses passenger details, travel information, service ratings and flight delay information to predict whether a passenger is satisfied or neutral/dissatisfied with their airline experience.
 
