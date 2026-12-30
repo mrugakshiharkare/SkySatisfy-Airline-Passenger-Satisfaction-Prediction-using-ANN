@@ -1,37 +1,24 @@
-# ✈️ SkySatisfy – Airline Passenger Satisfaction Prediction using ANN
+# ✈️ Airline Satisfaction Predictor
 
-<p align="center">
-  <b>Predicting Airline Passenger Satisfaction using Artificial Neural Networks</b>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Python-3.x-blue?logo=python" />
-  <img src="https://img.shields.io/badge/Deep%20Learning-ANN-orange" />
-  <img src="https://img.shields.io/badge/Framework-TensorFlow-orange?logo=tensorflow" />
-  <img src="https://img.shields.io/badge/Platform-Google%20Colab-yellow?logo=googlecolab" />
-  <img src="https://img.shields.io/badge/Status-Completed-success" />
-</p>
-
----
+### ANN-Based Passenger Satisfaction Classification
 
 ## 📌 About the Project
 
-SkySatisfy is a deep learning project that uses an Artificial Neural Network (ANN) to predict airline passenger satisfaction.
+This project focuses on predicting airline passenger satisfaction using an Artificial Neural Network (ANN).
 
-The project uses passenger details, travel information, service ratings and flight delay information to predict whether a passenger is satisfied or neutral/dissatisfied with their airline experience.
-
-The main aim of this project is to understand how an ANN model can be built, trained and evaluated using a real-world dataset.
+The model uses passenger details, travel information, service ratings and flight delay information to predict whether a passenger is satisfied or neutral/dissatisfied.
 
 ## 🎯 Problem Statement
 
-Airline passenger satisfaction depends on several factors, such as seat comfort, inflight services, travel class, flight distance and delays.
+Airline passenger satisfaction depends on different factors such as seat comfort, inflight services, travel class, flight distance and delays.
 
-The objective of this project is to build an Artificial Neural Network model that predicts passenger satisfaction based on the available passenger and flight-related information.
+The objective of this project is to build an Artificial Neural Network model that can predict passenger satisfaction based on these factors.
 
-This is a **Binary Classification Problem** with two output categories:
+This is a **Binary Classification** problem.
 
+The target variable is `satisfaction`, which contains two categories:
 - Satisfied
-- Neutral or Dissatisfied
+- Neutral or dissatisfied
 
 ## 📂 Dataset
 
@@ -39,148 +26,139 @@ This is a **Binary Classification Problem** with two output categories:
 
 **Source:** [Kaggle – Airline Passenger Satisfaction Dataset](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
 
-The dataset contains information about passengers, their travel details and their ratings of different airline services.
+The dataset contains information related to:
 
-### Dataset Files
+- Passenger details such as gender, age and customer type.
+- Travel details such as travel class and flight distance.
+- Inflight services such as Wi-Fi, seat comfort, food and entertainment.
+- Departure and arrival delays.
+- Overall passenger satisfaction.
 
-| File | Description |
-|---|---|
-| `train.csv` | Used for model training and validation |
-| `test.csv` | Used for final model evaluation |
+The dataset contains two files:
 
-### Features in the Dataset
+| File | Records |
+|---|---:|
+| train.csv | 103,904 |
+| test.csv | 25,976 |
 
-Some of the important features include:
+## 🛠️ Technologies and Libraries Used
 
-- Gender
-- Customer Type
-- Age
-- Type of Travel
-- Class
-- Flight Distance
-- Seat Comfort
-- Inflight Wi-Fi Service
-- Food and Drink
-- Inflight Entertainment
-- Leg Room Service
-- Departure Delay
-- Arrival Delay
-
-**Target Variable:** `satisfaction`
-
-## 🛠️ Tools and Technologies
-
-| Technology | Purpose |
-|---|---|
-| Python | Programming language |
-| Pandas | Data handling and manipulation |
-| NumPy | Numerical operations |
-| Matplotlib | Data visualization |
-| Seaborn | Statistical visualizations |
-| Scikit-learn | Data preprocessing and evaluation |
-| TensorFlow / Keras | Building and training ANN |
-| Google Colab | Project development and execution |
+- Python
+- Google Colab
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- TensorFlow
+- Keras
 
 ## ⚙️ Project Workflow
 
-The project was completed through the following steps:
+### 1. Importing Libraries
+Imported the required Python libraries for data handling, visualization, preprocessing and ANN model building.
 
-### 1. Data Understanding
-- Loaded the training and testing datasets.
-- Checked the dataset shape, columns and data types.
-- Checked missing values and duplicate records.
-- Studied the target variable distribution.
+### 2. Loading the Dataset
+Loaded the training and testing datasets using Pandas.
 
-### 2. Data Visualization
-Created visualizations to understand the dataset:
+### 3. Understanding the Dataset
+Checked:
+- Dataset shape
+- Column names and data types
+- Missing values
+- Duplicate records
+- Satisfaction category counts
+
+### 4. Problem Statement
+Defined the objective as predicting airline passenger satisfaction using an ANN model.
+
+### 5. Exploratory Data Analysis (EDA)
+
+Created the following visualizations:
 
 - Passenger Satisfaction Count
 - Passenger Age Distribution
 - Satisfaction by Travel Class
 - Correlation Heatmap
 
-### 3. Data Cleaning and Preprocessing
+These visualizations helped in understanding the distribution of passenger data and the relationship between different numerical features.
+
+### 6. Data Cleaning and Preprocessing
 
 The following steps were performed:
 
 - Removed unnecessary identifier columns.
-- Filled missing numerical values using the median.
-- Filled missing categorical values using the most frequent value.
+- Handled missing numerical values using the median.
+- Handled missing categorical values using the most frequent value.
 - Handled extreme numerical values using the IQR method.
 - Converted categorical variables into numerical values using One-Hot Encoding.
-- Scaled numerical features using StandardScaler.
-- Divided the training data into training and validation sets.
+- Converted target categories into 0 and 1.
+- Applied StandardScaler for feature scaling.
+- Divided the training data into training and validation sets in an 80:20 ratio.
 
-### 4. ANN Model Building
+### 7. ANN Model Building
 
-A simple Artificial Neural Network was created using TensorFlow and Keras.
+Built an Artificial Neural Network using TensorFlow and Keras.
 
-**Model Architecture**
+**Model Architecture:**
 
 | Layer | Configuration |
 |---|---|
-| Input Layer | Based on input features |
-| Dense Layer 1 | 64 neurons, ReLU |
+| Input Layer | Based on processed features |
+| Hidden Layer 1 | 64 neurons, ReLU |
 | Dropout | 20% |
-| Dense Layer 2 | 32 neurons, ReLU |
+| Hidden Layer 2 | 32 neurons, ReLU |
 | Dropout | 20% |
 | Output Layer | 1 neuron, Sigmoid |
 
-**Model Configuration**
-
+**Model Compilation:**
 - Optimizer: Adam
 - Loss Function: Binary Crossentropy
 - Evaluation Metric: Accuracy
+
+### 8. Model Training
+
+Trained the ANN model using:
 - Maximum Epochs: 20
 - Batch Size: 256
-- Early Stopping: Used to monitor validation loss.
+- Early Stopping: Used to stop training when validation loss does not improve.
 
-### 5. Model Training
+### 9. Model Evaluation
 
-The ANN model was trained using the training dataset.
+Evaluated the trained model using the separate testing dataset.
 
-A separate validation set was used to monitor model performance during training.
+The following evaluation metrics were calculated:
 
-Early Stopping was applied to stop training when validation loss did not improve.
+| Evaluation Metric | Result |
+|---|---:|
+| Accuracy | TO_BE_UPDATED |
+| Precision | TO_BE_UPDATED |
+| Recall | TO_BE_UPDATED |
+| F1-Score | TO_BE_UPDATED |
 
-### 6. Model Evaluation
-
-The model was evaluated using the separate test dataset.
-
-The following evaluation metrics were used:
-
-- Accuracy
-- Precision
-- Recall
-- F1-Score
-
-The following visualizations were also generated:
-
+Also generated:
+- Classification Report
 - Confusion Matrix
-- Training vs Validation Accuracy
-- Training vs Validation Loss
+- Training and Validation Accuracy Graph
+- Training and Validation Loss Graph
 
-## 📊 Model Performance
+## 📊 Results
 
-The final model performance will be updated after completing the notebook execution.
+**Model Performance**
 
-| Evaluation Metric | Score |
-|---|---|
-| Accuracy | To be updated |
-| Precision | To be updated |
-| Recall | To be updated |
-| F1-Score | To be updated |
+- Test Accuracy: TO_BE_UPDATED
+- Test Precision: TO_BE_UPDATED
+- Test Recall: TO_BE_UPDATED
+- Test F1-Score: TO_BE_UPDATED
 
-*The scores will represent the actual results obtained from the test dataset.*
+The confusion matrix and training graphs were used to understand the model's prediction performance.
 
 ## 📁 Project Structure
 
 ```text
-SkySatisfy-Airline-Passenger-Satisfaction/
+Airline-Satisfaction-Predictor-ANN/
 │
 ├── Airline_Passenger_Satisfaction_ANN.ipynb
-│
-├── Project_Documentation.md
 │
 ├── README.md
 │
@@ -189,62 +167,33 @@ SkySatisfy-Airline-Passenger-Satisfaction/
 ├── .gitignore
 │
 └── outputs/
-    └── airline_satisfaction_ann.keras
+    ├── airline_satisfaction_ann.keras
+    └── Project_Documentation.md
 ```
 
-*The trained model and project documentation are generated after successfully running the notebook. The raw dataset files are downloaded separately from Kaggle.*
+*The outputs folder is created after successfully running the notebook. The dataset CSV files are downloaded separately from Kaggle.*
 
-## 🚀 How to Run This Project
+## 🚀 How to Run the Project
 
-**Step 1:** Clone the repository.
+1. Clone or download this repository.
+2. Open the Jupyter Notebook in Google Colab.
+3. Download the dataset from Kaggle.
+4. Upload `train.csv` and `test.csv` when prompted.
+5. Run the notebook cells one by one from beginning to end.
+6. Check the model evaluation results.
+7. Download the trained model and project documentation from the outputs folder.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/SkySatisfy-Airline-Passenger-Satisfaction.git
-```
+## 📌 Conclusion
 
-**Step 2:** Open the project notebook in Google Colab.
+In this project, an Artificial Neural Network was built to predict airline passenger satisfaction.
 
-**Step 3:** Download the dataset from Kaggle.
+The project covered data understanding, visualization, data cleaning, preprocessing, ANN model building, training and evaluation.
 
-[Download Airline Passenger Satisfaction Dataset](https://www.kaggle.com/datasets/teejmahal20/airline-passenger-satisfaction)
-
-**Step 4:** Upload `train.csv` and `test.csv` when prompted in the notebook.
-
-**Step 5:** Run all the cells from beginning to end.
-
-**Step 6:** Check the evaluation results and generated project documentation.
-
-## 📌 Key Learnings
-
-Through this project, I got practical experience with:
-
-- Understanding and exploring a real-world dataset.
-- Performing data cleaning and preprocessing.
-- Creating visualizations using Matplotlib and Seaborn.
-- Working with categorical and numerical features.
-- Understanding ANN architecture and its working.
-- Training a neural network using TensorFlow and Keras.
-- Evaluating a classification model using different metrics.
-
-## 🔮 Future Scope
-
-- Experimenting with different ANN architectures.
-- Improving model performance through hyperparameter tuning.
-- Comparing ANN results with other classification algorithms.
-- Developing a simple interface for passenger satisfaction prediction.
-
-## 👩‍💻 Author
-
-**Mrugakshi Harkare**
-
-Electronics and Telecommunication Engineering
-
-Interested in Data Analytics, Machine Learning and Deep Learning.
-
-[GitHub](https://github.com/mrugakshiharkare)
+The final evaluation results helped in understanding how well the model predicts passenger satisfaction on the testing dataset.
 
 ---
 
-<p align="center">
-  ⭐ If you find this project interesting, feel free to explore the repository!
-</p>
+**Project:** Airline Satisfaction Predictor  
+**Domain:** Deep Learning | Artificial Neural Networks  
+**Project Type:** Binary Classification  
+**Completed as part of:** ANN Capstone Project – Innomatics Research Labs
