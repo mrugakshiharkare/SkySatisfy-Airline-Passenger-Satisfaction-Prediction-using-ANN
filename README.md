@@ -8,6 +8,8 @@ This project focuses on predicting airline passenger satisfaction using an Artif
 
 The model uses passenger details, travel information, service ratings and flight delay information to predict whether a passenger is satisfied or neutral/dissatisfied.
 
+This project was completed as part of the ANN Capstone Project at Innomatics Research Labs.
+
 ## 🎯 Problem Statement
 
 Airline passenger satisfaction depends on different factors such as seat comfort, inflight services, travel class, flight distance and delays.
@@ -40,6 +42,7 @@ The dataset contains two files:
 |---|---:|
 | train.csv | 103,904 |
 | test.csv | 25,976 |
+| **Total** | **129,880** |
 
 ## 🛠️ Technologies and Libraries Used
 
@@ -125,16 +128,16 @@ Trained the ANN model using:
 
 ### 9. Model Evaluation
 
-Evaluated the trained model using the separate testing dataset.
+Evaluated the trained model using the testing dataset.
 
 The following evaluation metrics were calculated:
 
-| Evaluation Metric | Result |
+| Evaluation Metric | Score |
 |---|---:|
-| Accuracy | TO_BE_UPDATED |
-| Precision | TO_BE_UPDATED |
-| Recall | TO_BE_UPDATED |
-| F1-Score | TO_BE_UPDATED |
+| Accuracy | **0.9593 (95.93%)** |
+| Precision | **0.9662 (96.62%)** |
+| Recall | **0.9401 (94.01%)** |
+| F1-Score | **0.9530 (95.30%)** |
 
 Also generated:
 - Classification Report
@@ -144,14 +147,16 @@ Also generated:
 
 ## 📊 Results
 
-**Model Performance**
+The ANN model achieved an accuracy of **95.93%** on the test dataset.
 
-- Test Accuracy: TO_BE_UPDATED
-- Test Precision: TO_BE_UPDATED
-- Test Recall: TO_BE_UPDATED
-- Test F1-Score: TO_BE_UPDATED
+- Accuracy: 95.93%
+- Precision: 96.62%
+- Recall: 94.01%
+- F1-Score: 95.30%
 
-The confusion matrix and training graphs were used to understand the model's prediction performance.
+The results indicate that the model performed well in predicting passenger satisfaction.
+
+The confusion matrix and training graphs were also used to understand the model's prediction performance.
 
 ## 📁 Project Structure
 
@@ -189,7 +194,7 @@ In this project, an Artificial Neural Network was built to predict airline passe
 
 The project covered data understanding, visualization, data cleaning, preprocessing, ANN model building, training and evaluation.
 
-The final evaluation results helped in understanding how well the model predicts passenger satisfaction on the testing dataset.
+The final model achieved 95.93% accuracy on the testing dataset, showing good performance in predicting passenger satisfaction.
 
 ---
 
