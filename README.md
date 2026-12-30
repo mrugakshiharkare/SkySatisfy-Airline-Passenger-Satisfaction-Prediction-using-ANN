@@ -8,8 +8,6 @@ This project focuses on predicting airline passenger satisfaction using an Artif
 
 The model uses passenger details, travel information, service ratings and flight delay information to predict whether a passenger is satisfied or neutral/dissatisfied.
 
-This project was completed as part of the ANN Capstone Project at Innomatics Research Labs.
-
 ## 🎯 Problem Statement
 
 Airline passenger satisfaction depends on different factors such as seat comfort, inflight services, travel class, flight distance and delays.
@@ -190,15 +188,12 @@ Airline-Satisfaction-Predictor-ANN/
 
 ## 📌 Conclusion
 
-In this project, an Artificial Neural Network was built to predict airline passenger satisfaction.
-
-The project covered data understanding, visualization, data cleaning, preprocessing, ANN model building, training and evaluation.
-
-The final model achieved 95.93% accuracy on the testing dataset, showing good performance in predicting passenger satisfaction.
+- In this project, an Artificial Neural Network was built to predict airline passenger satisfaction.
+- The project covered data understanding, visualization, data cleaning, preprocessing, ANN model building, training and evaluation.
+- The final model achieved 95.93% accuracy on the testing dataset, showing good performance in predicting passenger satisfaction.
 
 ---
 
 **Project:** Airline Satisfaction Predictor  
 **Domain:** Deep Learning | Artificial Neural Networks  
 **Project Type:** Binary Classification  
-**Completed as part of:** ANN Capstone Project – Innomatics Research Labs
