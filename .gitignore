@@ -1,0 +1,1 @@
+data/*.csv\noutputs/*\n!outputs/.gitkeep\n__pycache__/\n.ipynb_checkpoints/\n*.keras\n
